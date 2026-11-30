@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Insumos Endovasculares</title>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+    <!--Barra superior-->
+    <header class="topbar">
+        <div class="topbar-breadcrumb">
+            <span>Bodega Central</span>
+            <span class="separator">/</span>
+            <strong>Solicitudes</strong>
+        </div>
+        <div class="topbar-meta">
+            <time id="fecha-actual" class="fecha-texto"></time>
+            <span id="badge-servicio" class="badge badge-teal">Servicio - Cardiología</span>
+        </div>
+    </header>
+    <main class="container">
+        <!--Encabezado de la página-->
+        <section class="page-header">
+            <div>
+                <p class="sub-breadcrumb">Solicitudes / Nueva solicitud</p>
+                <h1>Solicitar insumos</h1>
+                <p class="subtitle">Consulta el stock y solicita lo necesario para tu sala.</p>   
+            </div>
+            <span class="badge badge-soft">Vista de servicio clínico</span>
+        </section>
+        <!--Contenedor de mensajes de éxito o error-->
+        <div id="alerta-estado" class="alerta oculto" role="alert" aria-live="polite"></div>
+        <!--Cuadricula de formulario y resumen-->
+        <form id="form-solicitud" class="layout-grid" novalidate>
+            <!--Area principal del formulario-->
+            <div class="col-principal">
+                <!--Primera seccion-->
+                <section class="card">
+                    <h2 class="card-title"><span class="step-num">01</span> Destino y prioridad</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="select-servicio">Servicio solicitante <span class="req">*</span></label>
+                            <select id="select-servicio" required>
+                                <option value="Cardiología" selected>Cardiología</option>
+                                <option value="Neurocirugía" selected>Neurocirugía</option>
+                                <option value="Vascular periférico" selected>Vascular Periférico</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="select-sala">Sala de destino <span class="req">*</span></label>
+                            <select id="select-sala" required>
+                                <option value="Hemodinamia 1" selected>Hemodinamia 1</option>
+                                <option value="Hemodinamia 2" selected>Hemodinamia 2</option>
+                                <option value="Quirófano Endovascular" selected>Quirófano Endovascular</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-solicitante">Solicitante</label>
+                            <input
+                            type="text"
+                            id="input-solicitante"
+                            value="Dr. Andrés Rojas"
+                            placeholder="Nombre del médico o responsable"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="select-prioridad">Prioridad <span class="req">*</span></label>
+                            <select id="select-prioridad" required>
+                                <option value="Alta" selected>Alta</option>
+                                <option value="Media" selected>Media</option>
+                                <option value="Baja" selected>Baja</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+                <!--Segunda Seccion-->
+                <section class="card">
+                    <h2 class="card-title"><span class="step-num">02</span> Insumos de la solicitud</h2>
+                    <div class="tabla-encabezado">
+                        <span>INSUMO</span>
+                        <span>DISPONIBLE</span>
+                        <span>CANTIDAD</span>
+                    </div>
+                    <!--Lista dinámica de insumos-->
+                    <div id="lista-insumos" class="lista-insumos">
+                        <p class="texto-carga">Cargando catálogo desde la bodega...</p>
+                    </div>
+                    <!--Selector desplegable para agregar otro insumo-->
+                    <div id="panel-agregar" class="panel-agregar oculto">
+                        <select id="select-nuevo-insumo" aria-label="Seleccionar insumo para agregar"></select>
+                        <button type="button" id="btn-confirmar-insumo" class="btn btn-primary btn-sm">Agregar</button>
+                        <button type="button" id="btn-cerrar-panel" class="btn btn-secondary btn-sm">Cerrar</button>
+                    </div>
+                    <button type="button" id="btn-mostrar-agregar" class="btn-add-dashed">
+                        + Añadir otro insumo
+                    </button>
+                    <p class="card-footnote">La disponibilidad se validará nuevamente al despachar.</p>
+                </section>
+            </div>
+            <!--Area de resumen y reglas-->
+            <aside class="col-lateral">
+                <section class="card">
+                    <h2 class="card-title">Resumen de Solicitud</h2>
+                    <dl class="resumen-lista">
+                        <div class="resumen-fila">
+                            <dt>Servicio</dt>
+                            <dd id="resumen-servicio">Cardiología</dd>
+                        </div>
+                        <div class="resumen-fila">
+                            <dt>Destino</dt>
+                            <dd id="resumen-destino">Hemodinamia 1</dd>
+                        </div>
+                        <div class="resumen-fila">
+                            <dt>Referencias</dt>
+                            <dd id="resumen-referencias">0</dd>
+                        </div>
+                    </dl>
+                    <hr class="divider" />
+                    <div class="resumen-total">
+                        <span>Total solicitado</span>
+                        <strong id="resumen-total-unidades" class="total-valor">0 u.</strong>
+                    </div>
+                </section>
+                <section class="card card-info">
+                    <h3 class="info-title">El stock aún no se descuenta</h3>
+                    <p class="info-text">
+                        Bodega validará los lotes y confirmará la entrega antes de actualizar existencias.
+                    </p>
+                    <ul class="info-checklist">
+                        <li>Consulta compartida entre servicios</li>
+                        <li>Solo ves tus propias solicitudes</li>
+                        <li>Seguimiento por número de solicitud</li>
+                    </ul>
+                </section>
+            </aside>
+            <!--Barra inferior-->
+            <footer class="form-footer">
+                <p class="privacy-note">No incluyas datos personales del paciente en esta solicitud.</p>
+                <div class="footer-actions">
+                    <button type="button" id="btn-cancelar" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" id="btn-enviar" class="btn btn-primary">Enviar solicitud</button>
+                </div>
+            </footer>
+        </form>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
