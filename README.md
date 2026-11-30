@@ -19,7 +19,7 @@ Debido a que el proyecto utiliza Módulos de ES6 (`<script type="module">`), el 
 
 Usando Visual Studio Code
 1. Clona o descarga este repositorio:
-   git clone https://github.com/tu-usuario/S1_MiniProyectoJS_GómezCarlos.git
+   git clone https://github.com/cgomezm91-design/S1_MiniProyectoJS_GomezCarlos.git
 2. Abre la carpeta del proyecto en Visual Studio Code.
 3. Instala la extensión Live Server (en caso de no estar instalada).
 4. Haz clic derecho sobre `index.html` y selecciona "Open with Live Server".
